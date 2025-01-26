@@ -34,7 +34,10 @@
             users.aiden.imports = [
               ({pkgs, ...}: {
                 home.stateVersion = "24.05";
-		programs.zsh.enable = true; programs.kitty.enable = true;
+		            programs.zsh.enable = true;
+                programs.kitty.enable = true;
+                programs.kitty.font.size = 16;
+                programs.kitty.font.name = "menlo";
                 programs.git.enable = true;
                 programs.git.userName = "aidenmpawlowski";
                 programs.git.userEmail = "aiden.m.pawlowski@gmail.com";
