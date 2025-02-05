@@ -5,7 +5,9 @@
     home-manager.url = "github:nix-community/home-manager/release-24.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     darwin.url = "github:lnl7/nix-darwin";
-    darwin.inputs.nixpkgs.follows = "nixpkgs";  
+    darwin.inputs.nixpkgs.follows = "nixpkgs";
+    # adds home manager apps to mac spotlight search
+    mac-app-util.url = "github:hraban/mac-app-util";
   };
   outputs = inputs: {
     darwinConfigurations.Aidens-MacBook-Air = inputs.darwin.lib.darwinSystem {
@@ -14,6 +16,7 @@
         system = "aarch64-darwin";
       };
       modules = [
+        inputs.mac-app-util.darwinModules.default
         ({pkgs, ...}: {
           programs.zsh.enable = true;
           environment.shells = [ pkgs.zsh ];
@@ -34,6 +37,7 @@
             useGlobalPkgs = true;
             useUserPackages = true;
             users.aiden.imports = [
+              inputs.mac-app-util.homeManagerModules.default
               ({pkgs, ...}: {
                 home.stateVersion = "24.11";
                 home.packages = [
@@ -43,12 +47,18 @@
                 programs.kitty.enable = true;
                 programs.kitty.font.size = 16;
                 programs.kitty.font.name = "menlo";
+                programs.kitty.keybindings = {
+                  # launch new pane with current directory
+                  "kitty_mod+enter" = "launch --cwd=current";
+                };
                 programs.git.enable = true;
                 programs.git.userName = "aidenmpawlowski";
                 programs.git.userEmail = "aiden.m.pawlowski@gmail.com";
                 programs.gitui.enable = true;
                 programs.helix.enable = true;
                 programs.helix.defaultEditor = true;
+                programs.zoxide.enable = true;
+                programs.zoxide.enableZshIntegration = true;
               })
             ];
           };
