@@ -42,7 +42,14 @@
                 home.stateVersion = "24.11";
                 home.packages = [
                   pkgs.nodejs_20
+                  pkgs.python312
+                  pkgs.python312Packages.python-lsp-server
+                  pkgs.uv
                 ];
+                programs.ruff.enable = true;
+                programs.ruff.settings = {
+                  line-length = 100;
+                };
 		            programs.zsh.enable = true;
                 programs.kitty.enable = true;
                 programs.kitty.font.size = 16;
@@ -57,6 +64,28 @@
                 programs.gitui.enable = true;
                 programs.helix.enable = true;
                 programs.helix.defaultEditor = true;
+                programs.helix.settings = {
+                  editor = {
+                    auto-pairs = false;
+                    mouse = false;
+                  };
+                };
+                programs.helix.languages = {
+                  language-server.ruff = {
+                    command = "ruff";
+                    args = [ "server" ];
+                  };
+                  language = [
+                    {
+                      name = "python";
+                      auto-format = true;
+                      language-servers = [
+                        "ruff"
+                        "pylsp"
+                      ];
+                    }
+                  ];
+                };
                 programs.zoxide.enable = true;
                 programs.zoxide.enableZshIntegration = true;
               })
