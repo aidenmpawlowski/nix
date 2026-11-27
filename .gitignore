@@ -1,0 +1,5 @@
+# Nix build outputs
+result
+
+# macOS
+.DS_Store
